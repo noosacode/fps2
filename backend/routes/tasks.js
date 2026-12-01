@@ -6,7 +6,11 @@ const auth = require("../middleware/auth"); // adjust path
 router.get("/outside", async (req, res) => {
   try {
     const tally = await FrangipaniTree.aggregate([
-      { $match: { outsideTasks: { $nin: [null, ""] } } },
+      {
+        $match: {
+          outsideTasks: { $nin: [null, "", "Up to date"] },
+        },
+      },
       {
         $group: {
           _id: "$outsideTasks",
@@ -39,7 +43,11 @@ router.get("/outside/:taskName", async (req, res) => {
 router.get("/inside", async (req, res) => {
   try {
     const tally = await FrangipaniTree.aggregate([
-      { $match: { insideTasks: { $nin: [null, ""] } } },
+      {
+        $match: {
+          insideTasks: { $nin: [null, "", "Up to date"] },
+        },
+      },
       {
         $group: {
           _id: "$insideTasks",
