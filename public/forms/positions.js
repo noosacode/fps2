@@ -1,38 +1,22 @@
 const findButton = document.getElementById("findButton");
 const firstPosition = document.getElementById("firstPosition");
-const lastPosition = document.getElementById("lastPosition");
 const results = document.getElementById("results");
 
 findButton.addEventListener("click", async () => {
   const first = firstPosition.value;
-  const last = lastPosition.value;
-  if (!first || !last) {
-    alert("Please enter two position numbers.");
+
+  if (!first) {
+    alert("Please enter a starting position.");
     return;
-  }
-  if (
-    !/^\d+$/.test(first) ||
-    !/^\d+$/.test(last) ||
-    Number(first) < 100 ||
-    Number(first) > 99999 ||
-    Number(last) < 100 ||
-    Number(last) > 999999
-  ) {
-    alert("Please enter values between 100 and 99999.");
-    return;
-  }
-  let start = Number(first);
-  let end = Number(last);
-  if (start > end) {
-    [start, end] = [end, start];
   }
 
-  if (end - start + 1 > 101) {
-    results.innerHTML = `
-        <p>Your search contains more than 100 positions. Please reduce your search area.</p>
-    `;
+  if (!/^\d+$/.test(first) || Number(first) < 100 || Number(first) > 99999) {
+    alert("Please enter a starting position between 100 and 99999.");
     return;
   }
+
+  const start = Number(first);
+  const end = start + 99;
 
   await withLoading(async () => {
     const token = localStorage.getItem("token");
