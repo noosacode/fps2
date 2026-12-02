@@ -12,11 +12,11 @@ function renderTable(trees) {
   trees.forEach((tree) => {
     const row = document.createElement("tr");
 
+    const tagCell = document.createElement("td");
+    tagCell.textContent = tree.tag;    
+
     const positionCell = document.createElement("td");
     positionCell.textContent = tree.position;
-
-    const tagCell = document.createElement("td");
-    tagCell.textContent = tree.tag;
 
     const colourCell = document.createElement("td");
     colourCell.textContent = tree.colour;
@@ -24,7 +24,7 @@ function renderTable(trees) {
     const statusCell = document.createElement("td");
     statusCell.textContent = tree.wcStatus;
 
-    row.append(positionCell, tagCell, colourCell, statusCell);
+    row.append(tagCell, positionCell, colourCell, statusCell);
     tableBody.appendChild(row);
   });
 }
