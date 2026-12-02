@@ -31,7 +31,6 @@ const fieldNames = [
   "soilPercent",
   "dateAdded",
   "notes",
-  "notesGeneral",
   "outsideTasks",
   "insideTasks",
 ];
@@ -255,10 +254,6 @@ editForm.addEventListener("submit", async (event) => {
 
   if (editForm.elements.deleteNotes.checked) {
     payload.notes = "No notes";
-  }
-
-  if (editForm.elements.deleteNotesGeneral.checked) {
-    payload.notesGeneral = "No notes";
   }
 
   Object.assign(payload, getFeatureUpdate());

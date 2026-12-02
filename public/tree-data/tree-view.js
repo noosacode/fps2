@@ -21,7 +21,6 @@ const fields = [
   ["Soil percent", "soilPercent"],
   ["Date added", "dateAdded", "date"],
   ["Notes", "notes"],
-  ["General notes", "notesGeneral"],
   ["Outside tasks", "outsideTasks"],
   ["Inside tasks", "insideTasks"],
 ];

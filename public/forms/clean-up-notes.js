@@ -37,8 +37,6 @@ async function loadTree() {
         document.getElementById("tree-wc-status").textContent = tree.wcStatus;
 
         document.getElementById("note").value = tree.notes || "";
-        document.getElementById("general-notes").value =
-          tree.notesGeneral || "";
         document.getElementById("outside-tasks").value =
           tree.outsideTasks || "";
         document.getElementById("inside-tasks").value = tree.insideTasks || "";
@@ -71,7 +69,6 @@ document.getElementById("save-button").addEventListener("click", async () => {
 
     const updates = {
       notes: document.getElementById("note").value,
-      notesGeneral: document.getElementById("general-notes").value,
       outsideTasks: document.getElementById("outside-tasks").value,
       insideTasks: document.getElementById("inside-tasks").value,
     };

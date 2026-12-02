@@ -37,7 +37,6 @@ const treeFields = [
   "soilPercent",
   "dateAdded",
   "notes",
-  "notesGeneral",
   "outsideTasks",
   "insideTasks",
   "bentTrunk",
@@ -387,13 +386,10 @@ app.get("/api/trees/cleanup-notes", auth, async (req, res) => {
   try {
     const startPosition = Number(req.query.start) || 0;
 
-    const tree = await FrangipaniTree.findOne({
-      position: { $gte: startPosition },
-      $or: [
-        { notes: { $nin: [null, ""] } },
-        { notesGeneral: { $nin: [null, ""] } },
-      ],
-    }).sort({ position: 1 });
+const tree = await FrangipaniTree.findOne({
+  position: { $gte: startPosition },
+  notes: { $nin: [null, ""] },
+}).sort({ position: 1 });
 
     res.json(tree);
   } catch (error) {
@@ -413,7 +409,6 @@ app.put("/api/trees/cleanup-notes/:tag", auth, async (req, res) => {
 
     const allowedFields = [
       "notes",
-      "notesGeneral",
       "outsideTasks",
       "insideTasks",
     ];

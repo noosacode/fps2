@@ -101,7 +101,6 @@ const frangipaniTreeSchema = new mongoose.Schema(
     },
 
     notes: String,
-    notesGeneral: String,
     outsideTasks: String,
     insideTasks: String,
   },
