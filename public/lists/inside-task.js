@@ -84,7 +84,7 @@ async function loadTrees() {
 }
 
 document.querySelectorAll("#tree-table th").forEach((header, index) => {
-  const columns = ["position", "tag", "colour", "wcStatus"];
+  const columns = ["tag", "position", "colour", "wcStatus"];
   header.style.cursor = "pointer";
   header.addEventListener("click", () => sortTrees(columns[index]));
 });

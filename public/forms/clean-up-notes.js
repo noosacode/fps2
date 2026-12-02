@@ -21,7 +21,6 @@ async function loadTree() {
           document.getElementById("tree-wc-status").textContent = "";
 
           document.getElementById("note").value = "";
-          document.getElementById("general-notes").value = "";
           document.getElementById("outside-tasks").value = "";
           document.getElementById("inside-tasks").value = "";
 
