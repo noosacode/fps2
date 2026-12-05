@@ -40,6 +40,43 @@ router.get("/outside/:taskName", async (req, res) => {
   }
 });
 
+
+router.get("/outside-data-gathering", async (req, res) => {
+  try {
+    const observationTasks = [
+      "Check bag size",
+      "Check colour tag",
+      "Check number tag",
+      "Check position",
+      "Check sell score",
+      "Check soil level",
+      "Check transport height",
+      "Check value",
+      "Get Stats",
+      "Get photo",
+      "Get photo - replace old one",
+      "Get photo - target 6",
+      "Get photo - target 7",
+      "Get photo - target 8",
+    ];
+
+    const trees = await FrangipaniTree.find(
+      { outsideTasks: { $in: observationTasks } },
+      {
+        _id: 0,
+        tag: 1,
+        position: 1,
+        colour: 1,
+        outsideTasks: 1,
+      },
+    ).sort({ position: 1 });
+
+    res.json(trees);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 router.get("/inside", async (req, res) => {
   try {
     const tally = await FrangipaniTree.aggregate([
