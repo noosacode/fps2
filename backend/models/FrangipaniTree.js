@@ -49,6 +49,7 @@ const frangipaniTreeSchema = new mongoose.Schema(
     rootsStrength: Number,
     rust: Number,
     skinnyShape: Number,
+    shapeUnbalanced: Number,
     smallSize: Number,
     softBranch: Number,
     stringed: Number,

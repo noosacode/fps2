@@ -137,6 +137,10 @@ function getFeatureUpdate() {
     return { rust: Number(score), sellScore: Number(score) };
   }
 
+  if (feature === "Shape Unbalanced") {
+      return { shapeUnbalanced : Number(score), sellScore: Number(score) };
+    }
+
   if (feature === "skinnyShape") {
     return { skinnyShape: Number(score), sellScore: Number(score) };
   }

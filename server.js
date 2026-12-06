@@ -55,6 +55,7 @@ const treeFields = [
   "rootsStrength",
   "rust",
   "skinnyShape",
+  "shapeUnbalanced",
   "smallSize",
   "softBranch",
   "stringed",

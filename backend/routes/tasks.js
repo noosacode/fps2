@@ -48,6 +48,7 @@ router.get("/outside-data-gathering", async (req, res) => {
       "Check colour tag",
       "Check number tag",
       "Check position",
+      "Check root strength",
       "Check sell score",
       "Check soil level",
       "Check transport height",
