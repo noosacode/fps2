@@ -1,4 +1,3 @@
-
 const tableBody = document.getElementById("tree-table-body");
 const message = document.getElementById("message");
 
@@ -28,20 +27,16 @@ function renderTable(trees) {
 async function loadTrees() {
   await withLoading(async () => {
     try {
-      const response = await fetch(
-        "/api/tasks/outside-data-gathering",
-        {
-          headers: {
-            Authorization: localStorage.getItem("token"),
-          },
-        }
-      );
+      const response = await fetch("/api/tasks/outside-data-gathering", {
+        headers: {
+          Authorization: localStorage.getItem("token"),
+        },
+      });
 
       const trees = await response.json();
 
       if (!response.ok) {
-        message.textContent =
-          trees.message || "Unable to load trees.";
+        message.textContent = trees.message || "Unable to load trees.";
         return;
       }
 
@@ -51,10 +46,8 @@ async function loadTrees() {
       }
 
       renderTable(trees);
-
     } catch {
-      message.textContent =
-        "Unable to connect to the server.";
+      message.textContent = "Unable to connect to the server.";
     }
   });
 }
