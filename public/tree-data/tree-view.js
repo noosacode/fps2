@@ -56,6 +56,9 @@ async function loadTree() {
         const value = document.createElement("td");
         heading.textContent = label;
         value.textContent = displayValue(tree[key], type);
+        if (key === "notes") {
+          value.classList.add("notes-display");
+        }
         row.append(heading, value);
         body.appendChild(row);
       });

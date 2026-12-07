@@ -328,3 +328,9 @@ button:hover {
         min-height: 90px;
     }
 }
+
+.notes-display {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
