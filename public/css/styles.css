@@ -266,7 +266,8 @@ textarea:focus {
 
 /* ---------- BUTTONS ---------- */
 
-button {
+button,
+.button-link {
     padding: 9px 16px;
     margin: 8px 8px 8px 0;
     cursor: pointer;
@@ -276,9 +277,12 @@ button {
     color: #ffffff;
     font: inherit;
     transition: background 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
 }
 
-button:hover {
+button:hover,
+.button-link:hover {
     background: #244b38;
 }
 
