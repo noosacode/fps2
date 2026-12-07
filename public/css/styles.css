@@ -215,6 +215,17 @@ th {
     margin-right: 20px;
 }
 
+#history-results table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#history-results td {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    vertical-align: top;
+}
+
 /* ---------- FORMS AND INPUTS ---------- */
 
 label {
