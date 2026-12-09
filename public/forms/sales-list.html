@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sales List</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<header class="app-header">
+    <nav class="nav-bar">
+        <div class="nav-left">
+            <a href="/index.html">Home</a>
+            <a href="/forms/find-tree.html">Find Tree</a>
+            <a href="/tree-data/tools.html">Tools</a>
+            <a href="/lists/lists.html">Lists</a>
+            <a href="/lists/menu.html">Menu</a>
+        </div>
+
+        <div class="nav-right">
+            <span class="logo">Frangipani Trees</span>
+        </div>
+    </nav>
+</header>
+
+<body>
+
+    <h1>Sales List</h1>
+
+    <div id="loading">Loading…</div>
+
+    <form id="sales-list-form" novalidate>
+
+        <label for="salesGroup">
+            Category
+            <select id="salesGroup" name="salesGroup">
+                <option value="">Select Group</option>
+
+                <!-- Update the categories that appear in the dropdown list here. -->
+            
+                        <option value="Aztec Gold">Aztec Gold</option>
+                        <option value="Bali Whirl">Bali Whirl</option>
+                        <option value="Banana Milkshake">Banana Milkshake (Lemon Drop)</option>
+                        <option value="Blackjack">Blackjack</option>
+                        <option value="Bubblegum Dream">Bubblegum Dream</option>
+                        <option value="Buttercup">Buttercup</option>
+                        <option value="Bowen White">Bowen White</option>
+                        <option value="California Sunset">California Sunset</option>
+                        <option value="Candy Rainbow">Candy Rainbow</option>
+                        <option value="Caracasana">Caracasana</option>
+                        <option value="Cindy Moragne">Cindy Moragne</option>
+                        <option value="Coconut Pink">Coconut Pink</option>
+                        <option value="Cuba">Cuba</option>
+                        <option value="Fiesta">Fiesta</option>
+                        <option value="George Brown">George Brown</option>
+                        <option value="J">J tag</option>
+                        <option value="Hot Pink">Hot Pink</option>
+                        <option value="Mystery">Mystery Flower Colour (Seedling)</option>
+                        <option value="Orange Glow">Orange Glow</option>
+                        <option value="Petite Pink">Petite Pink</option>
+                        <option value="Petite White">Petite White</option>
+                        <option value="Pink">Pink</option>
+                        <option value="Pink Sunrise">Pink Sunrise</option>
+                        <option value="Pudica Pink">Pudica Pink</option>
+                        <option value="Pudica White">Pudica White</option>
+                        <option value="Razzmic Honey">Razzmic Honey</option>
+                        <option value="Red (Red Bull)">Red (Red Bull)</option>
+                        <option value="Ruby Gold">Ruby Gold</option>
+                        <option value="Sharna's Rose">Sharna's Rose</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Stenophylla">Stenophylla</option>
+                        <option value="Sunset">Sunset</option>
+                        <option value="Tricolour">Tricolour</option>
+                        <option value="Venus">Venus</option>
+                        <option value="White (cream)">White (cream)</option>
+                        <option value="Yellow (Heidi)">Yellow (Heidi)</option>
+            
+            </select>
+        </label>
+
+        <div class="form-buttons">
+            <button type="submit">Search</button>
+            <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+    </form>
+
+    <p id="message" class="message" role="alert"></p>
+
+    <div id="results"></div>
+
+    <script src="/js/shared-frontend.js"></script>
+    <script src="/forms/sales-list.js"></script>
+
+</body>
+
+</html>

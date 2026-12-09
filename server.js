@@ -453,6 +453,12 @@ app.get("/api/trees/positions/:first/:last", async function (req, res) {
   res.json(trees);
 });
 
+app.get("/api/sales-list", async function (req, res) {
+  const trees = await FrangipaniTree.find().sort({ position: 1 });
+
+  res.json(trees);
+});
+
 app.get("/api/trees/position/:position", auth, async (req, res) => {
   try {
     const tree = await FrangipaniTree.findOne({
