@@ -16,54 +16,29 @@ const salesGroups = {
     "Petite Pink",
     "Hot Pink",
     "Coconut Pink",
+    "Marshmallow Cup",
+    "California Sunset",
+    "Candy Rainbow",
     "Bubblegum Dream",
     "Sharna's Rose",
     "Ruby Gold",
   ],
 
-  White: [
-    "Bowen White",
-    "White (cream)",
-    "Petite White",
-    "Singapore",
-  ],
+  White: ["Bowen White", "White (cream)", "Sunset"],
 
-  Yellow: [
-    "Aztec Gold",
-    "Banana Milkshake",
-    "Buttercup",
-    "Yellow (Heidi)",
-  ],
+  Singapore: ["Singapore"],
 
-  Orange: [
-    "Orange Glow",
-    "Sunset",
-    "California Sunset",
-  ],
+  Yellow: ["Aztec Gold", "Banana Milkshake", "Buttercup", "Yellow (Heidi)"],
 
-  Red: [
-    "Red (Red Bull)",
-    "Blackjack",
-  ],
+  Orange: ["Tricolour", "Orange Glow", "Fiesta"],
 
-  Rainbow: [
-    "Candy Rainbow",
-    "Tricolour",
-    "Fiesta",
-    "Venus",
-    "Razzmic Honey",
-  ],
+  Red: ["Red (Red Bull)", "Blackjack", "Razzmic Honey", "Ruby Gold"],
 
-  Pudica: [
-    "Pudica White",
-    "Pudica Pink",
-  ],
+  Rainbow: ["Candy Rainbow", "Tricolour", "Fiesta", "Venus", "Razzmic Honey"],
 
-  Mystery: [
-    "Mystery",
-    "Unknown",
-    "Not recorded",
-  ]
+  Pudica: ["Pudica White", "Pudica Pink"],
+
+  Unknown: ["Mystery", "Unknown", "Not recorded"],
 };
 
 function renderTrees(trees) {
