@@ -2,8 +2,12 @@ const findButton = document.getElementById("findButton");
 const firstPosition = document.getElementById("firstPosition");
 const results = document.getElementById("results");
 
-findButton.addEventListener("click", async () => {
-  const first = firstPosition.value;
+firstPosition.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    findButton.click();
+  }
+});
 
   if (!first) {
     alert("Please enter a starting position.");
@@ -40,7 +44,6 @@ findButton.addEventListener("click", async () => {
                 <td>${tree.position}</td>
                 <td>${tree.tag}</td>
                 <td>${tree.colour}</td>
-                <td>${tree.bagSize}</td>
                 <td><input type="checkbox" data-tag="${tree.tag}" data-position="${tree.position}"></td>
             </tr>`
           : `
@@ -49,36 +52,25 @@ findButton.addEventListener("click", async () => {
                 <td></td>
                 <td></td>
                 <td></td>
-                <td></td>
             </tr>`,
       );
     }
 
     results.innerHTML = `
-  <div class="save-area">
-    <button id="saveButton">Submit</button>
-  </div>
+      <div class="save-area">
+        <button id="saveButton">Submit</button>
+      </div>
 
-    <table border="1">
-      <tr>
-        <th>Position</th>
-        <th>Tag</th>
-        <th>Flower colour</th>
-        <th>Bag size</th>
-        <th>Moved</th>
-      </tr>
-      ${rows.join("")}
-    </table>
-`;
-
-    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-    checkboxes.forEach((checkbox) => {
-      checkbox.addEventListener("change", function () {
-        const tag = this.dataset.tag;
-        const position = Number(this.dataset.position);
-        const newPosition = position < 50000 ? position + 70000 : position;
-      });
-    });
+      <table border="1">
+        <tr>
+          <th>Position</th>
+          <th>Tag</th>
+          <th>Flower colour</th>
+          <th>Moved</th>
+        </tr>
+        ${rows.join("")}
+      </table>
+    `;
   });
 
   const saveButton = document.getElementById("saveButton");
@@ -87,14 +79,24 @@ findButton.addEventListener("click", async () => {
       const checked = document.querySelectorAll(
         'input[type="checkbox"]:checked',
       );
+
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        alert("Please login before submitting.");
+        return;
+      }
+
       if (checked.length === 0) {
         alert("Please select at least one tree.");
         return;
       }
+
       for (const checkbox of checked) {
         const tag = checkbox.dataset.tag;
         const position = Number(checkbox.dataset.position);
-        const newPosition = position < 50000 ? position + 70000 : position;
+        const newPosition = position < 70000 ? position + 70000 : position;
+
         const response = await fetch(`/api/trees/${tag}`, {
           method: "PUT",
           headers: {
@@ -110,6 +112,7 @@ findButton.addEventListener("click", async () => {
 
         const savedTree = await response.json();
       }
+
       findButton.click();
     });
   });

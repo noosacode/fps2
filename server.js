@@ -127,7 +127,7 @@ app.use(express.static("public"));
 
 const FrangipaniTrees = require("./backend/models/FrangipaniTree");
 
-app.get("/api/trees/turnon", async (req, res) => {
+app.get("/api/trees/turnon", async (req, res) => {L
     try {
       const items = await FrangipaniTree.find({
         wcStatus: {
@@ -457,6 +457,109 @@ app.get("/api/sales-list", async function (req, res) {
   const trees = await FrangipaniTree.find().sort({ position: 1 });
 
   res.json(trees);
+});
+
+
+app.post("/api/trees/fill-positions", auth, async (req, res) => {
+  try {
+    const { entries } = req.body;
+
+    if (!Array.isArray(entries) || entries.length === 0) {
+      return res.status(400).json({
+        message: "No position entries supplied.",
+      });
+    }
+
+    const results = [];
+    const seenTags = new Set();
+    const seenPositions = new Set();
+
+    for (const entry of entries) {
+      const tag = String(entry.tag).trim();
+      const position = Number(entry.position);
+
+      // Check for a repeated tag
+      if (seenTags.has(tag)) {
+        results.push({
+          tag,
+          position,
+          status: "rejected",
+          reason: "Tag entered more than once.",
+        });
+        continue;
+      }
+
+      seenTags.add(tag);
+
+      // Check for a repeated destination
+      if (seenPositions.has(position)) {
+        results.push({
+          tag,
+          position,
+          status: "rejected",
+          reason: "Position entered more than once.",
+        });
+        continue;
+      }
+
+      seenPositions.add(position);
+
+      // Check that the tag exists
+      const tree = await FrangipaniTree.findOne({ tag });
+
+      if (!tree) {
+        results.push({
+          tag,
+          position,
+          status: "rejected",
+          reason: "Tag not found in database.",
+        });
+        continue;
+      }
+
+      // Check that the destination is still vacant
+      const occupied = await FrangipaniTree.findOne({ position });
+
+      if (occupied) {
+        results.push({
+          tag,
+          position,
+          status: "rejected",
+          reason: "Destination position is no longer vacant.",
+        });
+        continue;
+      }
+
+      // Update the tree's position
+      const before = tree.toObject();
+      tree.position = position;
+
+      await tree.validate();
+
+      const changes = changedFields(before, tree.toObject());
+
+      if (changes.length > 0) {
+        await tree.save();
+
+        await writeJournalEvent({
+          tag: tree.tag,
+          eventType: "updated",
+          username: req.user.username,
+          changes,
+        });
+      }
+
+      results.push({
+        tag,
+        position,
+        status: "saved",
+      });
+    }
+
+    res.json({ results });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
 app.get("/api/trees/position/:position", auth, async (req, res) => {
