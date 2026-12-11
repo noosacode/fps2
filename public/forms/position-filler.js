@@ -162,6 +162,6 @@ findButton.addEventListener("click", async () => {
       });
 
       findButton.click();
-
+      });
   });
 });
