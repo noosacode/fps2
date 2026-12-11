@@ -74,7 +74,7 @@ findButton.addEventListener("click", async () => {
                 <td></td>
                 <td>
                     <input
-                        type="number"
+                        type="text"
                         class="new-tag"
                         data-position="${pos}"
                         placeholder="Enter tag number"
@@ -116,50 +116,52 @@ findButton.addEventListener("click", async () => {
         return;
       }
 
-      
-await withLoading(async () => {
-  const token = localStorage.getItem("token");
+      await withLoading(async () => {
+        const token = localStorage.getItem("token");
 
-  if (!token) {
-    alert("Please login before submitting.");
-    return;
-  }
+        if (!token) {
+          alert("Please login before submitting.");
+          return;
+        }
 
-  const response = await fetch("/api/trees/fill-positions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: token,
-    },
-    body: JSON.stringify({ entries }),
-  });
+        const response = await fetch("/api/trees/fill-positions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+          },
+          body: JSON.stringify({ entries }),
+        });
 
-  if (handleAuthFailure(response)) return;
+        if (handleAuthFailure(response)) return;
 
-  const data = await response.json();
+        const data = await response.json();
 
-  if (!response.ok) {
-    alert(data.message || "Could not save positions.");
-    return;
-  }
+        if (!response.ok) {
+          alert(data.message || "Could not save positions.");
+          return;
+        }
 
-  const saved = data.results.filter((item) => item.status === "saved");
+        const saved = data.results.filter((item) => item.status === "saved");
 
-  const rejected = data.results.filter((item) => item.status === "rejected");
+        const rejected = data.results.filter(
+          (item) => item.status === "rejected",
+        );
 
-  let message = `${saved.length} position(s) successfully filled.`;
+        let message = `${saved.length} position(s) successfully filled.`;
 
-  if (rejected.length > 0) {
-    message += "\n\nNot saved:";
+        if (rejected.length > 0) {
+          message += "\n\nNot saved:";
 
-    rejected.forEach((item) => {
-      message += `\nTag ${item.tag} – ${item.reason}`;
-    });
-  }
+          rejected.forEach((item) => {
+            message += `\nTag ${item.tag} – ${item.reason}`;
+          });
+        }
 
-  alert(message);
-});
+        alert(message);
+      });
 
-    });
+      findButton.click();
+
   });
 });

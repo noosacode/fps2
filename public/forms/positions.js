@@ -9,6 +9,9 @@ firstPosition.addEventListener("keydown", (event) => {
   }
 });
 
+findButton.addEventListener("click", async () => {
+  const first = firstPosition.value;
+
   if (!first) {
     alert("Please enter a starting position.");
     return;
