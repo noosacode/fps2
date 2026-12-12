@@ -55,12 +55,9 @@ router.get("/outside-data-gathering", async (req, res) => {
       "Check transport height",
       "Check value",
       "Get Stats",
-      "Get flower photo",      
       "Get photo",
       "Get photo - replace old one",
-      "Get photo - target 6",
-      "Get photo - target 7",
-      "Get photo - target 8",
+      "See notes",
     ];
 
     const trees = await FrangipaniTree.find(
