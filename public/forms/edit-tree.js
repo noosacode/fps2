@@ -252,6 +252,14 @@ editForm.addEventListener("submit", async (event) => {
       : value || undefined;
   });
 
+  // Keep recent photo date at least as recent as best photo date.
+  const bestDate = payload.bestPhotoDate;
+  const recentDate = payload.recentPhotoDate;
+
+  if (bestDate && (!recentDate || recentDate < bestDate)) {
+    payload.recentPhotoDate = bestDate;
+  }
+
   payload.clearRecentPhotoDate = editForm.elements.clearRecentPhotoDate.checked;
   payload.clearBestPhotoDate = editForm.elements.clearBestPhotoDate.checked;
   payload.clearWcLastChanged = editForm.elements.clearWcLastChanged.checked;

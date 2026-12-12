@@ -428,6 +428,79 @@ app.put("/api/trees/cleanup-notes/:tag", auth, async (req, res) => {
   }
 });
 
+
+app.get("/api/trees/duplicates", auth, async function (req, res) {
+  try {
+    // Find tags that appear more than once.
+    const duplicateTagGroups = await FrangipaniTree.aggregate([
+      {
+        $group: {
+          _id: "$tag",
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $match: {
+          count: { $gt: 1 },
+        },
+      },
+      {
+        $sort: { _id: 1 },
+      },
+    ]);
+
+    const duplicateTags = duplicateTagGroups.map((group) => group._id);
+
+    // Find positions that appear more than once.
+    const duplicatePositionGroups = await FrangipaniTree.aggregate([
+      {
+        $match: {
+          position: { $lt: 9000 },
+        },
+      },
+      {
+        $group: {
+          _id: "$position",
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $match: {
+          count: { $gt: 1 },
+        },
+      },
+      {
+        $sort: { _id: 1 },
+      },
+    ]);
+
+    const duplicatePositions = duplicatePositionGroups.map(
+      (group) => group._id,
+    );
+
+    // Retrieve all tree records belonging to those duplicates.
+    const [tagTrees, positionTrees] = await Promise.all([
+      FrangipaniTree.find({
+        tag: { $in: duplicateTags },
+      }).sort({ tag: 1, position: 1 }),
+
+      FrangipaniTree.find({
+        position: { $in: duplicatePositions },
+      }).sort({ position: 1, tag: 1 }),
+    ]);
+
+    res.json({
+      duplicateTags: tagTrees,
+      duplicatePositions: positionTrees,
+    });
+  } catch (error) {
+    console.error("Duplicate check error:", error);
+    res.status(500).json({
+      message: "Could not load duplicate records.",
+    });
+  }
+});
+
 app.get("/api/trees/:tag", async function (req, res) {
   const tree = await FrangipaniTree.findOne({
     tag: req.params.tag,

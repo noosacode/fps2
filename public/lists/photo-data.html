@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Data</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<header class="app-header">
+    <nav class="nav-bar">
+        <div class="nav-left">
+            <a href="/index.html">Home</a>
+            <a href="/forms/find-tree.html">Find Tree</a>
+            <a href="/tree-data/tools.html">Tools</a>
+            <a href="/lists/lists.html">Lists</a>
+            <a href="/lists/menu.html">Menu</a>
+        </div>
+
+        <div class="nav-right">
+            <span class="logo">Frangipani Trees</span>
+        </div>
+    </nav>
+</header>
+
+<body>
+
+    <h1>Photo Data</h1>
+
+    <div id="loading">Loading…</div>
+
+    <form id="photo-data-form" novalidate>
+
+        <label for="firstPosition">
+            Starting position
+            <input type="number" id="firstPosition" name="firstPosition" min="100" max="99999" placeholder="e.g. 300">
+        </label>
+
+        <div class="form-buttons">
+            <button type="submit" id="findButton">Find</button>
+            <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+    </form>
+
+    <p id="message" class="message" role="alert"></p>
+
+    <div id="results"></div>
+
+    <script src="/js/shared-frontend.js"></script>
+    <script src="/lists/photo-data.js"></script>
+
+</body>
+
+</html>
