@@ -184,6 +184,14 @@ function searchAnotherTree() {
     window.location.href = "/forms/find-tree.html";
 }
 async function loadForm() {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    document.getElementById("loading").style.display = "none";
+    editMessage.textContent = "Please log in to edit tree data.";
+    return;
+  }
+
   if (!editTag || !["add", "update"].includes(mode)) {
     editMessage.textContent =
       "This edit request is missing its tree tag or mode.";
