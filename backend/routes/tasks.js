@@ -55,6 +55,8 @@ router.get("/outside-data-gathering", async (req, res) => {
       "Check transport height",
       "Check value",
       "Get Stats",
+      "Insert colour tag",
+      "Insert number tag",
       "Get photo",
       "Get photo - replace old one",
       "See notes",
