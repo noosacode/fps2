@@ -99,20 +99,7 @@ form.addEventListener("submit", async (event) => {
   const end = Number(first) + 99;
 
   await withLoading(async () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      alert("Please login before using this page.");
-      return;
-    }
-
-    const response = await fetch(`/api/trees/positions/${start}/${end}`, {
-      headers: {
-        Authorization: token,
-      },
-    });
-
-    if (handleAuthFailure(response)) return;
+    const response = await fetch(`/api/trees/positions/${start}/${end}`);
 
     if (!response.ok) {
       alert("Could not load photo data.");

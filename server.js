@@ -532,7 +532,6 @@ app.get("/api/sales-list", async function (req, res) {
   res.json(trees);
 });
 
-
 app.post("/api/trees/fill-positions", auth, async (req, res) => {
   try {
     const { entries } = req.body;
