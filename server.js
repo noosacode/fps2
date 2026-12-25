@@ -127,7 +127,7 @@ app.use(express.static("public"));
 
 const FrangipaniTrees = require("./backend/models/FrangipaniTree");
 
-app.get("/api/trees/turnon", async (req, res) => {L
+app.get("/api/trees/turnon", async (req, res) => {
     try {
       const items = await FrangipaniTree.find({
         wcStatus: {
