@@ -1,85 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sales &amp; Online</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-    
-<header class="app-header">
-    <nav class="nav-bar">
-        <div class="nav-left">
-            <a href="/index.html">Home</a>
-            <a href="/forms/find-tree.html">Find Tree</a>
-            <a href="/tree-data/tools.html">Tools</a>
-            <a class="nav-active">Lists</a>
-            <a href="/lists/menu.html">Menu</a>
-        </div>
-
-        <div class="nav-right">
-            <span class="logo">Frangipani Trees</span>
-        </div>
-    </nav>
-</header>
-
 <body>
-    <h1>Lists</h1>
-    <div id="loading">Loading…</div>
-    <div class="home-grid">
+    <header class="app-header">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-left"></div>
+            <div class="nav-right"><span class="logo">Frangipani Trees</span></div>
+        </nav>
+    </header>
 
-        <a href="/lists/turnon.html" class="home-card">
-            <h2>List of Trees to Turn On</h2>
-        </a>
+    <h1>Sales &amp; Online</h1>
+    <p>Review trees ready for the store, listings that need attention, and sales groups.</p>
 
-        <a href="/lists/turnoff.html" class="home-card">
-            <h2>List of Trees to Turn Off</h2>
-        </a>
+    <section aria-labelledby="store-actions-heading">
+        <h2 id="store-actions-heading">Store actions</h2>
+        <div class="home-grid">
+            <a href="/lists/turnon.html" class="home-card"><h2>Ready to sell</h2></a>
+            <a href="/lists/turnoff.html" class="home-card"><h2>Shouldn’t be on</h2></a>
+            <a href="/lists/wc-check.html" class="home-card"><h2>WooCommerce Check</h2></a>
+        </div>
+    </section>
 
-    </div>
-    <div class="home-grid">
+    <section aria-labelledby="sales-reports-heading">
+        <h2 id="sales-reports-heading">Sales and stock reports</h2>
+        <div class="home-grid home-grid-secondary">
+            <a href="/forms/sales-list.html" class="home-card-secondary"><h3>Sales List</h3></a>
+            <a href="/lists/summary.html" class="home-card-secondary"><h3>Stock &amp; Online Listings</h3></a>
+            <a href="/lists/duplicates.html" class="home-card-secondary"><h3>Duplicate Records</h3></a>
+            <a href="/lists/photo-data.html" class="home-card-secondary"><h3>Photo Data</h3></a>
+        </div>
+    </section>
 
-        <a href="/lists/inside-tasks.html" class="home-card">
-            <h2>Inside Tasks</h2>
-        </a>
-        
-        <a href="/lists/wc-check.html" class="home-card">
-            <h2>WooCommerce Check</h2>
-        </a>
-
-    </div>
-    <div class="home-grid">
-        
-        <a href="/lists/outside-tasks.html" class="home-card">
-            <h2>Outside Tasks</h2>
-        </a>
-    
-        <a href="/lists/data-gathering.html" class="home-card">
-            <h2>Data Gathering</h2>
-        </a>
-    </div>
-    <div class="home-grid">
-    
-        <a href="/lists/summary.html" class="home-card">
-            <h2>Stock & Online Listings</h2>
-        </a>
-    
-        <a href="/forms/sales-list.html" class="home-card">
-            <h2>Sales List</h2>
-        </a>
-    </div>
-    <div class="home-grid">
-    
-        <a href="/lists/duplicates.html" class="home-card">
-            <h2>Duplicates</h2>
-        </a>
-    
-        <a href="/lists/photo-data.html" class="home-card">
-            <h2>Photo Data</h2>
-        </a>
-    </div>
-            
     <script src="/js/shared-frontend.js"></script>
 </body>
-
 </html>

@@ -1,7 +1,6 @@
 require("dotenv").config();
 
 const express = require("express");
-console.log(process.env.MONGODB_URI?.substring(0, 30));
 const mongoose = require("mongoose");
 const FrangipaniTree = require("./backend/models/FrangipaniTree");
 const Fp2Event = require("./backend/models/Fp2Event");
@@ -36,6 +35,7 @@ const treeFields = [
   "relativeSize",
   "soilPercent",
   "dateAdded",
+  "saleDate",
   "notes",
   "outsideTasks",
   "insideTasks",
@@ -70,6 +70,7 @@ const dateFields = new Set([
   "bestPhotoDate",
   "recentPhotoDate",
   "dateAdded",
+  "saleDate",
 ]);
 
 function eventValue(value) {
@@ -688,6 +689,148 @@ app.put("/api/trees/:tag", auth, async function (req, res) {
         changes,
       });
     }
+
+    res.json(tree);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+app.post("/api/trees/:tag/reset", auth, async (req, res) => {
+  try {
+    const tree = await FrangipaniTree.findOne({ tag: req.params.tag });
+
+    if (!tree) {
+      return res.status(404).json({ message: "Tree not found." });
+    }
+
+    const before = tree.toObject();
+    const featureFields = [
+      "bentTrunk",
+      "cutoffBranch",
+      "fertilize",
+      "flowerColourUnknown",
+      "fruitSpottingBug",
+      "gatherStats",
+      "getPhoto",
+      "health",
+      "ingroundRoots",
+      "leafProblem",
+      "lichen",
+      "lowSoil",
+      "prune",
+      "rootsStrength",
+      "rust",
+      "skinnyShape",
+      "shapeUnbalanced",
+      "smallSize",
+      "softBranch",
+      "stringed",
+      "sunburnt",
+      "tipDamage",
+      "unbalancedShape",
+      "upsize",
+      "whiteScale",
+    ];
+    const resetValues = {
+      position: 0,
+      colour: "Not recorded yet",
+      wcStatus: "Never added to WC",
+      wcLastChanged: null,
+      sellScore: 0,
+      bagSize: "Not recorded yet",
+      price: null,
+      photoQuality: null,
+      bestPhotoDate: null,
+      recentPhotoDate: null,
+      saleDate: null,
+      transportSize: "Not recorded yet",
+      relativeSize: "Not recorded yet",
+      soilPercent: null,
+      dateAdded: new Date(),
+      notes: "",
+      outsideTasks: "",
+      insideTasks: "",
+      ...Object.fromEntries(featureFields.map((field) => [field, null])),
+    };
+
+    tree.set(resetValues);
+    await tree.validate();
+    const changes = changedFields(before, tree.toObject());
+    await tree.save();
+
+    // Reset is always a meaningful history boundary, even if the record was blank.
+    await Fp2Event.create({
+      tag: tree.tag,
+      eventType: "reset",
+      username: req.user.username,
+      changes,
+    });
+
+    res.json(tree);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+app.post("/api/trees/:tag/sold", auth, async (req, res) => {
+  try {
+    const customerFirstName = String(req.body.customerFirstName || "").trim();
+    const saleDateText = String(req.body.saleDate || "").trim();
+    const allowedStatuses = new Set(["sold - on", "sold - off", "sold - Never added"]);
+    const wcStatus = String(req.body.wcStatus || "");
+
+    if (!customerFirstName) {
+      return res.status(400).json({ message: "Enter the customer’s first name." });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(saleDateText)) {
+      return res.status(400).json({ message: "Choose a valid sale date." });
+    }
+
+    const saleDate = new Date(`${saleDateText}T00:00:00.000Z`);
+    if (Number.isNaN(saleDate.getTime()) || saleDate.toISOString().slice(0, 10) !== saleDateText) {
+      return res.status(400).json({ message: "Choose a valid sale date." });
+    }
+
+    if (!allowedStatuses.has(wcStatus)) {
+      return res.status(400).json({ message: "Choose a WooCommerce status for this sale." });
+    }
+
+    const tree = await FrangipaniTree.findOne({ tag: req.params.tag });
+    if (!tree) {
+      return res.status(404).json({ message: "Tree not found." });
+    }
+
+    if (String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || tree.position >= 9000) {
+      return res.status(409).json({ message: "This tree already appears to be sold. Check its current status and position." });
+    }
+
+    const monthCode = String.fromCharCode("A".charCodeAt(0) + saleDate.getUTCMonth());
+    const saleNote = `${String(saleDate.getUTCFullYear()).slice(-2)}${monthCode} sold ${customerFirstName}`;
+    const currentNotes = String(tree.notes || "").trim();
+    const notes = ["No notes", "Not recorded yet"].includes(currentNotes)
+      ? saleNote
+      : currentNotes
+        ? `${currentNotes}\n${saleNote}`
+        : saleNote;
+
+    const before = tree.toObject();
+    tree.set({
+      saleDate,
+      notes,
+      wcStatus,
+      position: Number(tree.position || 0) + 9000,
+    });
+    await tree.validate();
+    const changes = changedFields(before, tree.toObject());
+    await tree.save();
+    await writeJournalEvent({
+      tag: tree.tag,
+      eventType: "sold",
+      username: req.user.username,
+      changes,
+    });
 
     res.json(tree);
   } catch (error) {

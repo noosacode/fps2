@@ -13,7 +13,10 @@ function renderTable(trees) {
     const row = document.createElement("tr");
 
     const tagCell = document.createElement("td");
-    tagCell.textContent = tree.tag;    
+    const tagLink = document.createElement("a");
+    tagLink.href = `/tree-data/tree-view.html?tag=${encodeURIComponent(tree.tag)}`;
+    tagLink.textContent = tree.tag;
+    tagCell.appendChild(tagLink);
 
     const positionCell = document.createElement("td");
     positionCell.textContent = tree.position;

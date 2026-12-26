@@ -12,7 +12,7 @@ const changeSchema = new mongoose.Schema(
 const fp2EventSchema = new mongoose.Schema(
   {
     tag: { type: String, required: true, index: true },
-    eventType: { type: String, required: true, enum: ["created", "updated"] },
+    eventType: { type: String, required: true, enum: ["created", "updated", "reset", "sold"] },
     occurredAt: { type: Date, required: true, default: Date.now },
     username: { type: String, default: null },
     changes: { type: [changeSchema], required: true },

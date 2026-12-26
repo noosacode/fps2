@@ -33,6 +33,29 @@
     </table>
     <div id="actions" class="actions" hidden>
         <a href="/forms/find-tree.html">Search for another tree</a>
+        <button id="sold-button" type="button">Sold</button>
+        <section id="sale-panel" class="sale-entry" hidden aria-labelledby="sale-heading">
+            <h2 id="sale-heading">Record sale</h2>
+            <form id="sale-form" novalidate>
+                <label for="sale-date">Sale date
+                    <input id="sale-date" name="saleDate" type="date" required>
+                </label>
+                <label for="customer-first-name">Customer first name
+                    <input id="customer-first-name" name="customerFirstName" type="text" autocomplete="given-name" required>
+                </label>
+                <label for="sold-status">WooCommerce status
+                    <select id="sold-status" name="wcStatus" required>
+                        <option value="">Choose a status</option>
+                        <option value="sold - on">Sold - on</option>
+                        <option value="sold - off">Sold - off</option>
+                        <option value="sold - Never added">Sold - never published</option>
+                    </select>
+                </label>
+                <p id="sale-message" class="message" role="alert"></p>
+                <button type="submit">Save sale</button>
+                <button id="cancel-sale" class="button-secondary" type="button">Cancel</button>
+            </form>
+        </section>
     </div>
     
     <script src="/js/shared-frontend.js"></script>

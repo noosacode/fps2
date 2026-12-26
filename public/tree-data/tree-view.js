@@ -20,6 +20,7 @@ const fields = [
   ["Relative size", "relativeSize"],
   ["Soil percent", "soilPercent"],
   ["Date added", "dateAdded", "date"],
+  ["Sale date", "saleDate", "date"],
   ["Notes", "notes"],
   ["Outside tasks", "outsideTasks"],
   ["Inside tasks", "insideTasks"],
@@ -50,6 +51,7 @@ async function loadTree() {
         return;
       }
       const body = table.querySelector("tbody");
+      body.replaceChildren();
       fields.forEach(([label, key, type]) => {
         const row = document.createElement("tr");
         const heading = document.createElement("th");
@@ -66,6 +68,8 @@ async function loadTree() {
         `/forms/edit-tree.html?mode=update&tag=${encodeURIComponent(tree.tag)}`;
       document.getElementById("update-link2").href =
         `/forms/tree-history.html?tag=${encodeURIComponent(tree.tag)}`;
+      document.getElementById("sold-button").hidden =
+        String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || Number(tree.position) >= 9000;
       table.hidden = false;
       actions.hidden = false;
     } catch {
@@ -73,4 +77,72 @@ async function loadTree() {
     }
   });
 }
+
+const soldButton = document.getElementById("sold-button");
+const salePanel = document.getElementById("sale-panel");
+const saleForm = document.getElementById("sale-form");
+const saleMessage = document.getElementById("sale-message");
+const saleDateInput = document.getElementById("sale-date");
+
+function localDateInputValue(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+soldButton.addEventListener("click", () => {
+  saleDateInput.value = localDateInputValue();
+  saleMessage.textContent = "";
+  salePanel.hidden = false;
+  document.getElementById("customer-first-name").focus();
+});
+
+document.getElementById("cancel-sale").addEventListener("click", () => {
+  salePanel.hidden = true;
+  saleForm.reset();
+  saleMessage.textContent = "";
+});
+
+saleForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  saleMessage.textContent = "";
+
+  const saleDate = saleDateInput.value;
+  const customerFirstName = document.getElementById("customer-first-name").value.trim();
+  const wcStatus = document.getElementById("sold-status").value;
+  if (!saleDate || !customerFirstName || !wcStatus) {
+    saleMessage.textContent = "Enter the sale date and customer first name, then choose a WooCommerce status.";
+    return;
+  }
+
+  await withLoading(async () => {
+    try {
+      const response = await fetch(`/api/trees/${encodeURIComponent(viewTag)}/sold`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: localStorage.getItem("token"),
+        },
+        body: JSON.stringify({ saleDate, customerFirstName, wcStatus }),
+      });
+      if (handleAuthFailure(response)) return;
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        saleMessage.textContent = data.message || "Unable to record this sale.";
+        return;
+      }
+
+      salePanel.hidden = true;
+      saleForm.reset();
+      await loadTree();
+      viewMessage.classList.add("success-message");
+      viewMessage.textContent = `Sale recorded. Position changed to ${data.position}.`;
+    } catch {
+      saleMessage.textContent = "Unable to connect to the server.";
+    }
+  });
+});
+
 loadTree();

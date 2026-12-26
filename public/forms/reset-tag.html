@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reset Tag Number</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-left"></div>
+            <div class="nav-right"><span class="logo">Frangipani Trees</span></div>
+        </nav>
+    </header>
+
+    <h1>Reset Tag Number</h1>
+    <p>This clears the tree details so the tag can be used for a new tree. Existing history is kept.</p>
+    <div id="loading">Loading…</div>
+
+    <form id="reset-tag-form" novalidate>
+        <label for="tag">Tree tag
+            <input id="tag" name="tag" autocomplete="off" placeholder="For example: 560 or 12w" required>
+        </label>
+        <button type="submit">Find Tag</button>
+    </form>
+
+    <p id="message" class="message" role="alert"></p>
+
+    <section id="tree-summary" hidden aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Confirm this is the right tag</h2>
+        <table>
+            <tbody>
+                <tr><th scope="row">Tag</th><td id="summary-tag"></td></tr>
+                <tr><th scope="row">Colour</th><td id="summary-colour"></td></tr>
+                <tr><th scope="row">Bag size</th><td id="summary-bag-size"></td></tr>
+                <tr><th scope="row">WooCommerce status</th><td id="summary-wc-status"></td></tr>
+            </tbody>
+        </table>
+        <button id="reset-button" class="button-danger" type="button">Reset Tag Number</button>
+    </section>
+
+    <script src="/js/shared-frontend.js"></script>
+    <script src="/forms/reset-tag.js"></script>
+</body>
+</html>

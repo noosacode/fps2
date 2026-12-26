@@ -1,6 +1,7 @@
 const editParams = new URLSearchParams(window.location.search);
 const editTag = editParams.get("tag");
 const mode = editParams.get("mode");
+const wasReset = editParams.get("reset") === "complete";
 const editForm = document.getElementById("tree-form");
 const editMessage = document.getElementById("message");
 const featureSelect = editForm.elements.feature;
@@ -30,6 +31,7 @@ const fieldNames = [
   "relativeSize",
   "soilPercent",
   "dateAdded",
+  "saleDate",
   "notes",
   "outsideTasks",
   "insideTasks",
@@ -46,6 +48,7 @@ const dateFields = new Set([
   "bestPhotoDate",
   "recentPhotoDate",
   "dateAdded",
+  "saleDate",
 ]);
 
 function dateValue(value) {
@@ -220,6 +223,10 @@ async function loadForm() {
         return;
       }
       fillForm(tree);
+      if (wasReset) {
+        editMessage.classList.add("success-message");
+        editMessage.textContent = `Tag ${tree.tag} is reset. Enter details for the new tree. Its previous history has been kept.`;
+      }
     } catch {
       editMessage.textContent = "Unable to connect to the server.";
     }

@@ -3,9 +3,10 @@ const tagInput = document.getElementById("tagInput");
 const results = document.getElementById("results");
 
 async function findTree() {
-  const tag = tagInput.value;
+  const tag = tagInput.value.trim();
+  results.innerHTML = `<p>Searching for tree ${tag}…</p>`;
 
-  const response = await fetch(`/api/trees/${tag}`);
+  const response = await fetch(`/api/trees/${encodeURIComponent(tag)}`);
 
   let tree = await response.json();
 

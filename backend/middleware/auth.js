@@ -12,7 +12,7 @@ function auth(req, res, next) {
     req.user = decoded; // attach user info to request
     next();
   } catch (err) {
-    res.status(400).send("Invalid token.");
+    res.status(401).send("Your login has expired. Please log in again.");
   }
 }
 

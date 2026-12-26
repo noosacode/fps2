@@ -1,104 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frangipani Trees</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-
-<header class="app-header">
-    <nav class="nav-bar">
-        <div class="nav-left">
-            <a class="nav-active">Home</a>
-            <a href="/forms/find-tree.html">Find Tree</a>
-            <a href="/tree-data/tools.html">Tools</a>
-            <a href="/lists/lists.html">Lists</a>
-            <a href="/lists/menu.html">Menu</a>
-        </div>
-
-        <div class="nav-right">
-            <span class="logo">Frangipani Trees</span>
-        </div>
-    </nav>
-</header>
-
 <body>
-    <!-- Login Form -->
-    <div id="login-box">
-        <div id="login-form">
-            <input type="text" id="username" placeholder="Username">
-            <input type="password" id="password" placeholder="Password">
-            <button id="login-btn">Login</button>
-        </div>
-    
+    <header class="app-header">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-left"></div>
+            <div class="nav-right"><span class="logo">Frangipani Trees</span></div>
+        </nav>
+    </header>
+
+    <section id="login-box" aria-label="Account">
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username" aria-label="Username" autocomplete="username" required>
+            <input type="password" id="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+            <button id="login-btn" type="submit">Log in</button>
+        </form>
         <div id="logged-in-area" style="display: none;">
-            <button id="logout-btn">Logout</button>
+            <button id="logout-btn" type="button" class="button-secondary">Log out</button>
         </div>
-    </div>
+        <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+    </section>
+
     <div id="loading">Loading…</div>
-    
-    <div class="home-grid">
-    
-        <a href="/forms/find-tree.html" class="home-card">
-            <h2>Find a Tree</h2>
-        </a>
-        
-        <a href="/lists/outside-tasks.html" class="home-card">
-            <h2>Outside Tasks</h2>
-        </a>
-    
-        <a href="/lists/inside-tasks.html" class="home-card">
-            <h2>Inside Tasks</h2>
-        </a>
-    
-    </div>
-    <div class="home-grid">
-    
-        <a href="/forms/filtered-list.html" class="home-card-secondary">
-            <h2>Filtered Search</h2>
-        </a>
-    
-        <a href="/forms/positions.html" class="home-card-secondary">
-            <h2>Position Checker</h2>
-        </a>
-    
-        <a href="/lists/turnoff.html" class="home-card-secondary">
-            <h2>Trees to Turn Off</h2>
-        </a>
-    
-        <a href="/lists/turnon.html" class="home-card-secondary">
-            <h2>Trees to Turn On</h2>
-        </a>
-    
-        <a href="/forms/position-filler.html" class="home-card-secondary">
-            <h2>Position Filler</h2>
-        </a>
-    
-        <a href="/forms/tree-history.html" class="home-card-secondary">
-            <h2>Tree History</h2>
-        </a>
-    
-        <a href="/forms/sales-list.html" class="home-card-secondary">
-            <h2>Sales List</h2>
-        </a>
 
-        <a href="/lists/summary.html" class="home-card-secondary">
-            <h2>Stock & Online Listings</h2>
-        </a>
-        
-        <a href="/lists/wc-check.html" class="home-card-secondary">
-            <h2>WooCommerce Check</h2>
-        </a>
+    <section aria-labelledby="daily-work-heading">
+        <h1 id="daily-work-heading">Daily work</h1>
+        <div class="home-grid">
+            <a href="/forms/find-tree.html" class="home-card"><h2>Find or add a tree</h2></a>
+            <a href="/lists/outside-tasks.html" class="home-card"><h2>Outside Tasks</h2></a>
+            <a href="/lists/inside-tasks.html" class="home-card"><h2>Inside Tasks</h2></a>
+        </div>
+    </section>
 
-        <a href="/forms/positions.html" class="home-card-secondary">
-            <h2>Tree Positions</h2>
-        </a>
-    </div>
+    <section aria-labelledby="positions-heading">
+        <h2 id="positions-heading">Nursery positions</h2>
+        <div class="home-grid home-grid-secondary">
+            <a href="/forms/positions.html" class="home-card-secondary"><h3>Check Positions</h3></a>
+            <a href="/forms/position-filler.html" class="home-card-secondary"><h3>Fill Positions</h3></a>
+        </div>
+    </section>
+
+    <section aria-labelledby="sales-heading">
+        <h2 id="sales-heading">Sales &amp; online</h2>
+        <div class="home-grid home-grid-secondary">
+            <a href="/lists/turnon.html" class="home-card-secondary"><h3>Ready to sell</h3></a>
+            <a href="/lists/turnoff.html" class="home-card-secondary"><h3>Shouldn’t be on</h3></a>
+            <a href="/lists/wc-check.html" class="home-card-secondary"><h3>WooCommerce Check</h3></a>
+            <a href="/forms/sales-list.html" class="home-card-secondary"><h3>Sales List</h3></a>
+        </div>
+    </section>
+
+    <section aria-labelledby="more-heading">
+        <h2 id="more-heading">Reports &amp; admin</h2>
+        <div class="home-grid home-grid-secondary">
+            <a href="/forms/filtered-list.html" class="home-card-secondary"><h3>Filtered Search</h3></a>
+            <a href="/forms/tree-history.html" class="home-card-secondary"><h3>Tree History</h3></a>
+            <a href="/lists/summary.html" class="home-card-secondary"><h3>Stock &amp; Online Listings</h3></a>
+            <a href="/tree-data/tools.html" class="home-card-secondary"><h3>Admin</h3></a>
+        </div>
+    </section>
 
     <script src="/js/shared-frontend.js"></script>
-    <script src="js/login.js"></script>
+    <script src="/js/login.js"></script>
 </body>
-
 </html>

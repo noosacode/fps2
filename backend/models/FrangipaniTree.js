@@ -101,6 +101,8 @@ const frangipaniTreeSchema = new mongoose.Schema(
       default: Date.now,
     },
 
+    saleDate: Date,
+
     notes: String,
     outsideTasks: String,
     insideTasks: String,

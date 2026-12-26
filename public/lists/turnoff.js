@@ -17,8 +17,6 @@ async function loadTurnOffList() {
     }
 
     results.innerHTML = `
-    <h2>Trees to Turn Off</h2>
-
     <table>
       <tr>
         <th>Sell Score</th>

@@ -10,8 +10,8 @@
 
 body {
     max-width: 1100px;
-    margin: 32px auto;
-    padding: 0 20px;
+    margin: 24px auto 48px;
+    padding: 0 22px;
     font-family: Arial, sans-serif;
     line-height: 1.5;
     color: #26352c;
@@ -33,6 +33,11 @@ a {
     color: #9b1c1c;
 }
 
+.success-message {
+    color: #315e43;
+    font-weight: 600;
+}
+
 .actions {
     margin: 15px 0;
 }
@@ -51,8 +56,8 @@ a {
 /* ---------- HEADER AND NAVIGATION ---------- */
 
 .app-header {
-    padding: 14px 20px;
-    margin-bottom: 30px;
+    padding: 12px 16px;
+    margin-bottom: 26px;
     background: #244b38;
     border-radius: 10px;
 }
@@ -68,13 +73,16 @@ a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
 }
 
 .nav-left a {
     color: #e8f0e9;
     margin: 0;
-    padding: 8px 12px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
     text-decoration: none;
     font-size: 0.95rem;
     border-radius: 6px;
@@ -88,8 +96,16 @@ a {
 .nav-active {
     font-weight: bold;
     background: #3d654d;
-    pointer-events: none;
-    cursor: default;
+}
+
+.nav-left a:focus-visible,
+.nav-left a:hover {
+    outline: 2px solid #b7d3bd;
+    outline-offset: 1px;
+}
+
+.nav-context-link {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-right .logo {
@@ -104,16 +120,16 @@ a {
 .home-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin: 25px 0;
+    gap: 16px;
+    margin: 16px 0 28px;
 }
 
 .home-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 125px;
-    padding: 22px;
+    min-height: 112px;
+    padding: 20px;
     background: #e8f0e9;
     color: #244b38;
     text-decoration: none;
@@ -143,8 +159,8 @@ a {
 .home-card-secondary {
     display: flex;
     align-items: center;
-    min-height: 75px;
-    padding: 16px 20px;
+    min-height: 58px;
+    padding: 12px 16px;
     background: #ffffff;
     color: #315e43;
     text-decoration: none;
@@ -161,6 +177,45 @@ a {
 .home-card-secondary h2 {
     margin: 0;
     font-size: 1rem;
+}
+
+.home-card-secondary h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.home-grid-secondary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#login-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: #f1f6f1;
+    border: 1px solid #d6e4d8;
+    border-radius: 10px;
+}
+
+#login-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#login-form input {
+    min-height: 44px;
+}
+
+.login-message {
+    flex-basis: 100%;
+    margin: 0;
+    color: #315e43;
+    font-weight: 600;
 }
 
 /* ---------- MENUS ---------- */
@@ -268,22 +323,69 @@ textarea:focus {
 
 button,
 .button-link {
-    padding: 9px 16px;
-    margin: 8px 8px 8px 0;
+    min-height: 44px;
+    padding: 10px 18px;
+    margin: 6px 8px 6px 0;
     cursor: pointer;
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
     background: #315e43;
     color: #ffffff;
     font: inherit;
     transition: background 0.2s ease;
     text-decoration: none;
     display: inline-block;
+    font-weight: 600;
 }
 
 button:hover,
 .button-link:hover {
     background: #244b38;
+}
+
+button:focus-visible,
+.button-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #8aaf92;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.button-secondary {
+    color: #244b38;
+    background: #dceade;
+    border: 1px solid #b7d3bd;
+}
+
+.button-secondary:hover {
+    background: #cfe2d2;
+}
+
+.button-danger {
+    background: #9d3b32;
+}
+
+.button-danger:hover {
+    background: #7f2e27;
+}
+
+.sale-entry {
+    max-width: 540px;
+    margin: 18px 0;
+    padding: 18px;
+    background: #f1f6f1;
+    border: 1px solid #cbd8ce;
+    border-radius: 10px;
+}
+
+.sale-entry h2 {
+    margin-top: 0;
 }
 
 .save-area {
@@ -317,6 +419,10 @@ button:hover,
         gap: 14px;
     }
 
+    .home-grid-secondary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     table {
         display: block;
         overflow-x: auto;
@@ -330,6 +436,15 @@ button:hover,
 
     .home-card {
         min-height: 90px;
+    }
+
+    #login-form {
+        width: 100%;
+    }
+
+    #login-form input,
+    #login-form button {
+        width: 100%;
     }
 }
 

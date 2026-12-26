@@ -1,6 +1,7 @@
 const form = document.getElementById("delete-tree-form");
 const tagInput = document.getElementById("tag");
 const message = document.getElementById("message");
+const treeDetails = document.getElementById("tree-details");
 const normaliseTag = (value) => value.trim().toLowerCase();
 const isValidTag = (tag) => /^(?:[1-9]\d{2}|\d+[a-z]+)$/.test(tag);
 
@@ -8,6 +9,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const tag = normaliseTag(tagInput.value);
   message.textContent = "";
+  treeDetails.innerHTML = "";
 
   if (!isValidTag(tag)) {
     message.textContent =
@@ -25,8 +27,6 @@ form.addEventListener("submit", async (event) => {
 
       if (response.ok) {
         const tree = await response.json();
-        const treeDetails = document.getElementById("tree-details");
-
         treeDetails.innerHTML = `
         <h2>Tree Details</h2>
         <p>Tag: ${tree.tag}</p>

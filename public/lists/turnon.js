@@ -17,8 +17,6 @@ async function loadTurnOnList() {
     }
 
     results.innerHTML = `
-    <h2>Trees to Turn On</h2>
-
     <table>
       <tr>
         <th>Sell Score</th>

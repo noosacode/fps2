@@ -1,56 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-
-<header class="app-header">
-    <nav class="nav-bar">
-        <div class="nav-left">
-            <a href="/index.html">Home</a>
-            <a href="/forms/find-tree.html">Find Tree</a>
-            <a class="nav-active">Tools</a>
-            <a href="/lists/lists.html">Lists</a>
-            <a href="/lists/menu.html">Menu</a>
-        </div>
-
-        <div class="nav-right">
-            <span class="logo">Frangipani Trees</span>
-        </div>
-    </nav>
-</header>
-
 <body>
-    <h1>Tools</h1>
-    <div id="loading">Loading…</div>
+    <header class="app-header">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-left"></div>
+            <div class="nav-right"><span class="logo">Frangipani Trees</span></div>
+        </nav>
+    </header>
 
-    <div class="home-grid">
+    <h1>Admin</h1>
+    <p>Occasional maintenance and records that need careful handling.</p>
 
-        <a href="/forms/filtered-list.html" class="home-card">
-            <h2>Filtered Search</h2>
-        </a>
+    <section aria-labelledby="maintenance-heading">
+        <h2 id="maintenance-heading">Maintenance</h2>
+        <div class="home-grid">
+            <a href="/forms/reset-tag.html" class="home-card"><h2>Reset Tag Number</h2></a>
+            <a href="/forms/clean-up-notes.html" class="home-card"><h2>Clean Up Notes</h2></a>
+            <a href="/forms/delete-tree.html" class="home-card"><h2>Delete Tree</h2></a>
+            <a href="/lists/duplicates.html" class="home-card"><h2>Duplicate Records</h2></a>
+        </div>
+    </section>
 
-        <a href="/forms/history-search.html" class="home-card">
-            <h2>History Search</h2>
-        </a>
+    <section aria-labelledby="records-heading">
+        <h2 id="records-heading">Search records</h2>
+        <div class="home-grid home-grid-secondary">
+            <a href="/forms/filtered-list.html" class="home-card-secondary"><h3>Filtered Search</h3></a>
+            <a href="/forms/history-search.html" class="home-card-secondary"><h3>History Search</h3></a>
+        </div>
+    </section>
 
-    </div>
-
-    <div class="home-grid">
-        <a href="/forms/clean-up-notes.html" class="home-card">
-            <h2>Clean Up Notes</h2>
-        </a>
-
-        <a href="/forms/delete-tree.html" class="home-card">
-            <h2>Delete Tree</h2>
-        </a>
-
-    </div>
     <script src="/js/shared-frontend.js"></script>
 </body>
-
 </html>

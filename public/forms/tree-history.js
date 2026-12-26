@@ -26,16 +26,19 @@ function renderHistory(tag) {
   title.textContent = `${tag} - ${currentColour}`;
   results.appendChild(title);
 
-  const modeButton = document.createElement("button");
-  modeButton.type = "button";
-  modeButton.textContent = editMode ? "Exit Edit Mode" : "Edit History";
+  if (localStorage.getItem("token")) {
+    const modeButton = document.createElement("button");
+    modeButton.type = "button";
+    modeButton.className = "button-secondary";
+    modeButton.textContent = editMode ? "Exit Edit Mode" : "Admin: Edit History";
 
-  modeButton.addEventListener("click", () => {
-    editMode = !editMode;
-    renderHistory(tag);
-  });
+    modeButton.addEventListener("click", () => {
+      editMode = !editMode;
+      renderHistory(tag);
+    });
 
-  results.appendChild(modeButton);
+    results.appendChild(modeButton);
+  }
 
   const table = document.createElement("table");
 
@@ -82,6 +85,10 @@ function renderHistory(tag) {
 
     if (event.eventType === "created") {
       eventCell.textContent = "Created";
+    } else if (event.eventType === "sold") {
+      eventCell.textContent = "Sold";
+    } else if (event.eventType === "reset") {
+      eventCell.textContent = "Tag reset";
     } else {
       const count = event.changes.length;
       eventCell.textContent =
@@ -190,7 +197,7 @@ function renderHistory(tag) {
     detailCell.appendChild(detailTable);
     detailRow.appendChild(detailCell);
 
-    if (event.eventType === "updated") {
+    if (event.eventType !== "created") {
       row.addEventListener("click", () => {
         detailRow.hidden = !detailRow.hidden;
       });
