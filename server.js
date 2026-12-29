@@ -802,13 +802,6 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
       return res.status(404).json({ message: "Tree not found." });
     }
 
-    console.log("SOLD CHECK:", {
-      tag: tree.tag,
-      position: tree.position,
-      positionType: typeof tree.position,
-      wcStatus: tree.wcStatus,
-    });
-
     if (String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || tree.position >= 90000) {
       return res.status(409).json({ message: "This tree already appears to be sold. Check its current status and position." });
     }
