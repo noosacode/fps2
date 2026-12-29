@@ -36,7 +36,7 @@ function installPrimaryNavigation() {
 
   const contextualLinks = [...nav.querySelectorAll("a")].filter((link) => {
     const href = link.getAttribute("href") || "";
-    return link.id === "update-link" || link.id === "update-link2" || href === "#" || href.includes("tree-view.html") || href.includes("tree-history.html") ||
+    return link.id === "update-link" || link.id === "update-link2" || link.id === "history-back-link" || href.includes("tree-view.html") || href.includes("tree-history.html") ||
       href.includes("photo-data.html") || href.includes("data-gathering.html");
   });
 
@@ -65,7 +65,7 @@ function installPrimaryNavigation() {
   });
 
   contextualLinks.forEach((source) => {
-    if (source.id === "update-link" || source.id === "update-link2") {
+    if (source.id === "update-link" || source.id === "update-link2" || source.id === "history-back-link") {
       source.className = "nav-context-link";
       nav.appendChild(source);
       return;

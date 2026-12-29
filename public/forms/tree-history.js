@@ -2,6 +2,7 @@ const form = document.getElementById("tree-history-form");
 const tagInput = document.getElementById("tag");
 const message = document.getElementById("message");
 const results = document.getElementById("history-results");
+const backLink = document.getElementById("history-back-link");
 
 let editMode = false;
 let currentEvents = [];
@@ -249,6 +250,8 @@ form.addEventListener("submit", async (event) => {
 
   if (!tag) return;
 
+  backLink.href = `/tree-data/tree-view.html?tag=${encodeURIComponent(tag)}`;
+  backLink.textContent = "Back to Tree";
   editMode = false;
   await loadHistory(tag);
 });
@@ -258,5 +261,7 @@ const urlTag = params.get("tag");
 
 if (urlTag) {
   tagInput.value = urlTag;
+  backLink.href = `/tree-data/tree-view.html?tag=${encodeURIComponent(urlTag)}`;
+  backLink.textContent = "Back to Tree";
   form.requestSubmit();
 }

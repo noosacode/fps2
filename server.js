@@ -802,7 +802,14 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
       return res.status(404).json({ message: "Tree not found." });
     }
 
-    if (String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || tree.position >= 9000) {
+    console.log("SOLD CHECK:", {
+      tag: tree.tag,
+      position: tree.position,
+      positionType: typeof tree.position,
+      wcStatus: tree.wcStatus,
+    });
+
+    if (String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || tree.position >= 90000) {
       return res.status(409).json({ message: "This tree already appears to be sold. Check its current status and position." });
     }
 
@@ -820,7 +827,7 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
       saleDate,
       notes,
       wcStatus,
-      position: Number(tree.position || 0) + 9000,
+      position: (Number(tree.position || 0) % 10000) + 90000,
     });
     await tree.validate();
     const changes = changedFields(before, tree.toObject());

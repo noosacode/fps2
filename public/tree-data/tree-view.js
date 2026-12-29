@@ -69,7 +69,7 @@ async function loadTree() {
       document.getElementById("update-link2").href =
         `/forms/tree-history.html?tag=${encodeURIComponent(tree.tag)}`;
       document.getElementById("sold-button").hidden =
-        String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || Number(tree.position) >= 9000;
+        String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || Number(tree.position) >= 90000;
       table.hidden = false;
       actions.hidden = false;
     } catch {
