@@ -1,41 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form 2a - Position Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check Positions</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-<header class="app-header">
-    <nav class="nav-bar">
-        <div class="nav-left">
-            <a href="/index.html">Home</a>
-            <a href="/forms/find-tree.html">Find Tree</a>
-            <a href="/tree-data/tools.html">Tools</a>
-            <a href="/lists/lists.html">Lists</a>
-            <a href="/lists/menu.html">Menu</a>
-        </div>
-
-        <div class="nav-right">
-            <a href="../index.html">Home</a>
-        </div>
-    </nav>
-</header>
-
 <body>
-    <h1>Position Check</h1>
-    <div id="loading">Loading…</div>
+    <header class="app-header">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-left"></div>
+            <div class="nav-right"><span class="logo">Frangipani Trees</span></div>
+        </nav>
+    </header>
 
-    <label for="firstPosition">First position:</label>
-    <input type="number" id="firstPosition">
+    <main>
+        <h1>Check Positions</h1>
+        <p>Enter the first position in a group to see the next 100 positions in order.</p>
 
-    <button id="findButton">Find Trees</button>
+        <form id="position-search-form" class="position-search" novalidate>
+            <label for="first-position">First position in group
+                <input id="first-position" name="firstPosition" type="number" min="100" max="99900" step="1" required>
+            </label>
+            <button type="submit">Show Positions</button>
+        </form>
 
-    <div id="results"></div>
-    
+        <p id="position-message" class="message" role="status" aria-live="polite"></p>
+        <div id="loading">Loading…</div>
+        <div id="results"></div>
+    </main>
+
+    <dialog id="new-tree-dialog" aria-labelledby="new-tree-heading">
+        <form id="new-tree-form" novalidate>
+            <h2 id="new-tree-heading">Add Tree</h2>
+            <p>This tag isn’t in the database yet. Choose its flower colour to add it to this position.</p>
+            <label for="new-tree-tag">Tag number
+                <input id="new-tree-tag" name="tag" type="text" readonly>
+            </label>
+            <label for="new-tree-position">Position
+                <input id="new-tree-position" name="position" type="number" readonly>
+            </label>
+            <label for="new-tree-colour">Flower colour
+                <select id="new-tree-colour" name="colour" required>
+                    <option value="">Choose a colour</option>
+                    <option value="Aztec Gold">Aztec Gold</option>
+                    <option value="Bali Whirl">Bali Whirl</option>
+                    <option value="Banana Milkshake">Banana Milkshake (Lemon Drop)</option>
+                    <option value="Blackjack">Blackjack</option>
+                    <option value="Blue">Blue</option>
+                    <option value="Bubblegum Dream">Bubblegum Dream</option>
+                    <option value="Buttercup">Buttercup</option>
+                    <option value="Bowen White">Bowen White</option>
+                    <option value="California Sunset">California Sunset</option>
+                    <option value="Candy Rainbow">Candy Rainbow</option>
+                    <option value="Caracasana">Caracasana</option>
+                    <option value="Cindy Moragne">Cindy Moragne</option>
+                    <option value="Coconut Pink">Coconut Pink</option>
+                    <option value="Cuba">Cuba</option>
+                    <option value="Fiesta">Fiesta</option>
+                    <option value="George Brown">George Brown</option>
+                    <option value="Hot Pink">Hot Pink</option>
+                    <option value="Mystery">Mystery Flower Colour (Seedling)</option>
+                    <option value="Native Frangipani">Native Frangipani</option>
+                    <option value="Orange Glow">Orange Glow</option>
+                    <option value="Petite Pink">Petite Pink</option>
+                    <option value="Petite White">Petite White</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Pink Sunrise">Pink Sunrise</option>
+                    <option value="Pudica Pink">Pudica Pink</option>
+                    <option value="Pudica White">Pudica White</option>
+                    <option value="Razzmic Honey">Razzmic Honey</option>
+                    <option value="Red (Red Bull)">Red (Red Bull)</option>
+                    <option value="Ruby Gold">Ruby Gold</option>
+                    <option value="Sharna's Rose">Sharna's Rose</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Stenophylla">Stenophylla</option>
+                    <option value="Sunset">Sunset</option>
+                    <option value="Tricolour">Tricolour</option>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Venus">Venus</option>
+                    <option value="White (cream)">White (cream)</option>
+                    <option value="Yellow (Heidi)">Yellow (Heidi)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+            <p id="new-tree-message" class="message" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="submit">Add Tree</button>
+                <button id="cancel-new-tree" class="button-secondary" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="/js/shared-frontend.js"></script>
     <script src="/forms/positions.js"></script>
 </body>
-
 </html>

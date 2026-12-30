@@ -44,7 +44,6 @@ function installPrimaryNavigation() {
     ["Home", "/index.html", "/index.html", "/"],
     ["Find Tree", "/forms/find-tree.html", "/forms/find-tree.html", "/forms/add-tree.html", "/forms/edit-tree.html", "/forms/tree-history.html", "/tree-data/tree-view.html"],
     ["Check Positions", "/forms/positions.html", "/forms/positions.html"],
-    ["Fill Positions", "/forms/position-filler.html", "/forms/position-filler.html"],
     ["Inside Tasks", "/lists/inside-tasks.html", "/lists/inside-tasks.html", "/lists/inside-task.html"],
     ["Outside Tasks", "/lists/outside-tasks.html", "/lists/outside-tasks.html", "/lists/outside-task.html", "/lists/data-gathering.html", "/lists/photo-data.html"],
     ["Sales & Online", "/lists/lists.html", "/lists/lists.html", "/lists/turnon.html", "/lists/turnoff.html", "/lists/wc-check.html", "/lists/summary.html", "/lists/colour-summary.html", "/forms/sales-list.html"],

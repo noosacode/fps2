@@ -16,6 +16,9 @@ app.use(express.json());
 const taskRoutes = require("./backend/routes/tasks");
 app.use("/api/tasks", taskRoutes);
 
+const positionRoutes = require("./backend/routes/positions");
+app.use("/api/positions", positionRoutes);
+
 const treeFields = [
   "tag",
   "position",
