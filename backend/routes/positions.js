@@ -234,6 +234,7 @@ router.post("/:position/update", auth, async (req, res) => {
         status: "reassigned",
         position,
         tag,
+        colour: incomingTree.colour,
         previousPosition,
         displacedTag: currentTree?.tag || "",
         temporaryPosition: currentTree ? temporaryPosition : null,

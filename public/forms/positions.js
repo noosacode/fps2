@@ -15,11 +15,21 @@ let rowsByPosition = new Map();
 let pendingNewTree = null;
 
 function normaliseTag(value) {
-  return String(value || "").trim().toLowerCase();
+  return String(value || "")
+    .trim()
+    .toLowerCase();
+}
+
+function abbreviateColour(colour) {
+  return String(colour || "")
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.slice(0, 3))
+    .join(" ");
 }
 
 function rowMessage(row) {
-  return row.querySelector(".position-row-message");
+  return row.nextElementSibling.querySelector(".position-row-message");
 }
 
 function setRowMessage(row, text, isError = false) {
@@ -27,6 +37,11 @@ function setRowMessage(row, text, isError = false) {
   output.textContent = text;
   output.classList.toggle("message", isError);
   output.classList.toggle("success-message", Boolean(text) && !isError);
+
+  const messageRow = row.nextElementSibling;
+  if (messageRow && messageRow.classList.contains("position-message-row")) {
+    messageRow.hidden = !text;
+  }
 }
 
 function collapseRow(row) {
@@ -35,12 +50,16 @@ function collapseRow(row) {
   row.classList.remove("position-row-expanded");
 }
 
-function updateDisplayedRow(position, tag) {
+function updateDisplayedRow(position, tag, colour = "") {
   const row = rowsByPosition.get(Number(position));
   if (!row) return;
 
   row.dataset.currentTag = tag || "";
+  row.dataset.currentColour = colour || "";
+
   row.querySelector(".current-tag").textContent = tag || "";
+  row.querySelector(".current-colour").textContent = abbreviateColour(colour);
+
   setRowMessage(row, "");
   collapseRow(row);
 }
@@ -68,20 +87,21 @@ function successMessage(result, position) {
 }
 
 function finishSuccessfulUpdate(result, position, inputTag = "") {
-  updateDisplayedRow(position, result.tag || inputTag);
+  updateDisplayedRow(position, result.tag || inputTag, result.colour || "");
 
   if (result.previousPosition && result.previousPosition !== position) {
-    updateDisplayedRow(result.previousPosition, "");
+    updateDisplayedRow(result.previousPosition, "", "");
   }
 
   const row = rowsByPosition.get(Number(position));
   if (row) setRowMessage(row, successMessage(result, position));
 }
 
-function makePositionRow(position, currentTag) {
+function makePositionRow(position, currentTag, currentColour) {
   const row = document.createElement("tr");
   row.dataset.position = String(position);
   row.dataset.currentTag = currentTag || "";
+  row.dataset.currentColour = currentColour || "";
 
   const positionCell = document.createElement("td");
   positionCell.textContent = String(position);
@@ -89,6 +109,10 @@ function makePositionRow(position, currentTag) {
   const tagCell = document.createElement("td");
   tagCell.className = "current-tag";
   tagCell.textContent = currentTag || "";
+
+  const colourCell = document.createElement("td");
+  colourCell.className = "current-colour";
+  colourCell.textContent = abbreviateColour(currentColour);
 
   const actionCell = document.createElement("td");
   const checkbox = document.createElement("input");
@@ -118,9 +142,18 @@ function makePositionRow(position, currentTag) {
   feedback.className = "position-row-message";
   feedback.setAttribute("aria-live", "polite");
 
+  const messageRow = document.createElement("tr");
+  messageRow.className = "position-message-row";
+  messageRow.hidden = true;
+
+  const messageCell = document.createElement("td");
+  messageCell.colSpan = 4;
+  messageCell.appendChild(feedback);
+  messageRow.appendChild(messageCell);
+
   editor.append(inputLabel, updateButton);
-  actionCell.append(checkbox, editor, feedback);
-  row.append(positionCell, tagCell, actionCell);
+  actionCell.append(checkbox, editor);
+  row.append(actionCell, positionCell, tagCell, colourCell);
 
   checkbox.addEventListener("change", () => {
     if (!checkbox.checked) {
@@ -163,7 +196,9 @@ function makePositionRow(position, currentTag) {
     if (handleAuthFailure(response)) return { authFailed: true };
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      const error = new Error(data.message || "Could not update this position.");
+      const error = new Error(
+        data.message || "Could not update this position.",
+      );
       error.code = data.code;
       throw error;
     }
@@ -187,7 +222,9 @@ function makePositionRow(position, currentTag) {
 
         if (result.needsNewTree) {
           row.dataset.currentTag = "";
+          row.dataset.currentColour = "";
           row.querySelector(".current-tag").textContent = "";
+          row.querySelector(".current-colour").textContent = "";
           pendingNewTree = {
             tag,
             position,
@@ -201,7 +238,10 @@ function makePositionRow(position, currentTag) {
           const movedMessage = result.displacedTag
             ? `Moved tag ${result.displacedTag} to position ${result.temporaryPosition}. `
             : "";
-          setRowMessage(row, `${movedMessage}Choose the flower colour in Add Tree to finish this update.`);
+          setRowMessage(
+            row,
+            `${movedMessage}Choose the flower colour in Add Tree to finish this update.`,
+          );
           newTreeDialog.showModal();
           return;
         }
@@ -209,7 +249,11 @@ function makePositionRow(position, currentTag) {
         finishSuccessfulUpdate(result, position, tag);
       } catch (error) {
         if (error.code === "DUPLICATE_TAG") window.alert(error.message);
-        setRowMessage(row, error.message || "Could not update this position.", true);
+        setRowMessage(
+          row,
+          error.message || "Could not update this position.",
+          true,
+        );
       } finally {
         updateButton.disabled = false;
       }
@@ -217,7 +261,10 @@ function makePositionRow(position, currentTag) {
   });
 
   rowsByPosition.set(position, row);
-  return row;
+
+const rowGroup = document.createDocumentFragment();
+rowGroup.append(row, messageRow);
+return rowGroup;
 }
 
 async function showPositions() {
@@ -248,18 +295,20 @@ async function showPositions() {
       table.className = "position-table";
       const thead = document.createElement("thead");
       const header = document.createElement("tr");
-      ["Position", "Current tag number", "Edit"].forEach((text) => {
-        const cell = document.createElement("th");
-        cell.scope = "col";
-        cell.textContent = text;
-        header.appendChild(cell);
-      });
+      ["Edit", "Position", "Current tag number", "Flower colour"].forEach(
+        (text) => {
+          const cell = document.createElement("th");
+          cell.scope = "col";
+          cell.textContent = text;
+          header.appendChild(cell);
+        },
+      );
       thead.appendChild(header);
 
       const tbody = document.createElement("tbody");
       for (let position = firstPosition; position <= lastPosition; position += 1) {
         const tree = treeByPosition.get(position);
-        tbody.appendChild(makePositionRow(position, tree ? tree.tag : ""));
+        tbody.appendChild(makePositionRow(position, tree ? tree.tag : "", tree ? tree.colour : ""));
       }
 
       table.append(thead, tbody);
