@@ -46,9 +46,33 @@
                 <label for="sold-status">WooCommerce status
                     <select id="sold-status" name="wcStatus" required>
                         <option value="">Choose a status</option>
+                        <option value="on">On - leave published</option>
                         <option value="sold - on">Sold - on</option>
                         <option value="sold - off">Sold - off</option>
                         <option value="sold - Never added">Sold - never published</option>
+                    </select>
+                </label>
+                <label>
+                    Inside tasks
+                    <select id="sold-inside-tasks" name="insideTasks">
+                        <option value="">Select an inside task</option>
+                        <option value="See notes">See notes</option>
+                        <option value="Add \" reserved\" to title">Add "reserved" to title</option>
+                        <option value="Add photo">Add photo</option>
+                        <option value="Add second photo">Add second photo</option>
+                        <option value="Add sold to title - leave published">Add sold to title - leave published</option>
+                        <option value="Add sold to title - turn off / draft">Add sold to title - turn off / draft</option>
+                        <option value="Get photo ready">Get photo ready</option>
+                        <option value="Turn off">Turn off</option>
+                        <option value="Turn off 1 month after sale">Turn off 1 month after sale</option>
+                        <option value="Turn back on">Turn back on</option>
+                        <option value="Turn on">Turn on</option>
+                        <option value="Turn on urgently">Turn on urgently</option>
+                        <option value="Update photo">Update photo</option>
+                        <option value="Update price">Update price</option>
+                        <option value="Update something else">Update something else</option>
+                        <option value="Up to date">Up to date</option>
+                        <option value="Watermark">Watermark</option>
                     </select>
                 </label>
                 <p id="sale-message" class="message" role="alert"></p>

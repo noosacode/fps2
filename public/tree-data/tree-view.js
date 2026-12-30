@@ -50,6 +50,7 @@ async function loadTree() {
         viewMessage.textContent = tree.message || "Unable to load this tree.";
         return;
       }
+      currentInsideTask = tree.insideTasks || "";
       const body = table.querySelector("tbody");
       body.replaceChildren();
       fields.forEach(([label, key, type]) => {
@@ -68,8 +69,7 @@ async function loadTree() {
         `/forms/edit-tree.html?mode=update&tag=${encodeURIComponent(tree.tag)}`;
       document.getElementById("update-link2").href =
         `/forms/tree-history.html?tag=${encodeURIComponent(tree.tag)}`;
-      document.getElementById("sold-button").hidden =
-        String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || Number(tree.position) >= 90000;
+      document.getElementById("sold-button").hidden = false;
       table.hidden = false;
       actions.hidden = false;
     } catch {
@@ -83,6 +83,7 @@ const salePanel = document.getElementById("sale-panel");
 const saleForm = document.getElementById("sale-form");
 const saleMessage = document.getElementById("sale-message");
 const saleDateInput = document.getElementById("sale-date");
+let currentInsideTask = "";
 
 function localDateInputValue(date = new Date()) {
   const year = date.getFullYear();
@@ -93,6 +94,7 @@ function localDateInputValue(date = new Date()) {
 
 soldButton.addEventListener("click", () => {
   saleDateInput.value = localDateInputValue();
+  document.getElementById("sold-inside-tasks").value = currentInsideTask;
   saleMessage.textContent = "";
   salePanel.hidden = false;
   document.getElementById("customer-first-name").focus();
@@ -111,6 +113,7 @@ saleForm.addEventListener("submit", async (event) => {
   const saleDate = saleDateInput.value;
   const customerFirstName = document.getElementById("customer-first-name").value.trim();
   const wcStatus = document.getElementById("sold-status").value;
+  const insideTasks = document.getElementById("sold-inside-tasks").value;
   if (!saleDate || !customerFirstName || !wcStatus) {
     saleMessage.textContent = "Enter the sale date and customer first name, then choose a WooCommerce status.";
     return;
@@ -118,14 +121,22 @@ saleForm.addEventListener("submit", async (event) => {
 
   await withLoading(async () => {
     try {
-      const response = await fetch(`/api/trees/${encodeURIComponent(viewTag)}/sold`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: localStorage.getItem("token"),
+      const response = await fetch(
+        `/api/trees/${encodeURIComponent(viewTag)}/sold`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: localStorage.getItem("token"),
+          },
+          body: JSON.stringify({
+            saleDate,
+            customerFirstName,
+            wcStatus,
+            insideTasks,
+          }),
         },
-        body: JSON.stringify({ saleDate, customerFirstName, wcStatus }),
-      });
+      );
       if (handleAuthFailure(response)) return;
 
       const data = await response.json().catch(() => ({}));

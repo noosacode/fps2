@@ -135,6 +135,7 @@ app.get("/api/trees/turnon", async (req, res) => {
           $in: ["off", "0", "Never added to WC"],
         },
         sellScore: { $gte: 7 },
+        position: { $lt: 70000 },
       });
 
       res.json(items);
@@ -779,6 +780,7 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
     const saleDateText = String(req.body.saleDate || "").trim();
     const allowedStatuses = new Set(["sold - on", "sold - off", "sold - Never added"]);
     const wcStatus = String(req.body.wcStatus || "");
+    const insideTasks = String(req.body.insideTasks || "");
 
     if (!customerFirstName) {
       return res.status(400).json({ message: "Enter the customer’s first name." });
@@ -802,17 +804,13 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
       return res.status(404).json({ message: "Tree not found." });
     }
 
-    if (String(tree.wcStatus || "").toLowerCase().startsWith("sold -") || tree.position >= 90000) {
-      return res.status(409).json({ message: "This tree already appears to be sold. Check its current status and position." });
-    }
-
     const monthCode = String.fromCharCode("A".charCodeAt(0) + saleDate.getUTCMonth());
-    const saleNote = `${String(saleDate.getUTCFullYear()).slice(-2)}${monthCode} sold ${customerFirstName}`;
+    const saleNote = `${String(saleDate.getUTCFullYear()).slice(-2)}${monthCode} sold to ${customerFirstName}`;
     const currentNotes = String(tree.notes || "").trim();
     const notes = ["No notes", "Not recorded yet"].includes(currentNotes)
       ? saleNote
       : currentNotes
-        ? `${currentNotes}\n${saleNote}`
+        ? `${saleNote}\n${currentNotes}`
         : saleNote;
 
     const before = tree.toObject();
@@ -820,6 +818,7 @@ app.post("/api/trees/:tag/sold", auth, async (req, res) => {
       saleDate,
       notes,
       wcStatus,
+      insideTasks,
       position: (Number(tree.position || 0) % 10000) + 90000,
     });
     await tree.validate();
