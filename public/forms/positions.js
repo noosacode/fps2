@@ -262,9 +262,9 @@ function makePositionRow(position, currentTag, currentColour) {
 
   rowsByPosition.set(position, row);
 
-const rowGroup = document.createDocumentFragment();
-rowGroup.append(row, messageRow);
-return rowGroup;
+  const rowGroup = document.createDocumentFragment();
+  rowGroup.append(row, messageRow);
+  return rowGroup;
 }
 
 async function showPositions() {
