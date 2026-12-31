@@ -58,5 +58,5 @@ loginForm.addEventListener("submit", async (event) => {
 logoutBtn.addEventListener("click", () => {
   localStorage.removeItem("token");
   updateLoginDisplay(false);
-  alert("Logged out");
+  loginMessage.textContent = "Logout successful.";
 });
