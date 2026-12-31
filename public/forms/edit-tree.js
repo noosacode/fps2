@@ -279,10 +279,6 @@ editForm.addEventListener("submit", async (event) => {
   payload.clearBestPhotoDate = editForm.elements.clearBestPhotoDate.checked;
   payload.clearWcLastChanged = editForm.elements.clearWcLastChanged.checked;
 
-  if (editForm.elements.deleteNotes.checked) {
-    payload.notes = "No notes";
-  }
-
   Object.assign(payload, getFeatureUpdate());
   await withLoading(async () => {
     try {
